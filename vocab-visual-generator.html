@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>生詞示意表徵圖／影片生成器</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; margin: 0; background: #f5f7fb; color: #1e293b; padding: 20px; }
+    .box { max-width: 860px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; }
+    .top { display: flex; justify-content: space-between; margin-bottom: 14px; }
+    .top a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
+    input, select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
+    .btns { margin-top: 14px; display: flex; gap: 10px; }
+    button { padding: 9px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; color: #fff; background: #1d4ed8; }
+    button.copy { background: #0f766e; }
+    pre { margin-top: 16px; background: #0f172a; color: #f8fafc; padding: 16px; border-radius: 10px; white-space: pre-wrap; font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top"><a href="./index.html">← 回首頁</a><span>工具 3</span></div>
+    <h1>生詞示意表徵圖／影片生成器</h1>
+    <div class="grid">
+      <div><label>目標生詞</label><input id="w" value="猶豫" /></div>
+      <div><label>表徵類型</label><select id="m"><option value="示意圖（Illustration）">示意圖（Illustration）</option><option value="短影音腳本（Short Video）">短影音腳本（Short Video）</option></select></div>
+      <div><label>視覺風格</label><select id="st"><option value="扁平插畫、明亮乾淨">扁平插畫、明亮乾淨</option><option value="日系／台系清新插畫">日系／台系清新插畫</option><option value="3D 可愛角色">3D 可愛角色</option></select></div>
+      <div class="full"><label>詞義／動作描述</label><input id="desc" value="站在兩條路岔口或拿著菜單思考很久、舉棋不定的樣子" /></div>
+    </div>
+    <div class="btns">
+      <button onclick="gen()">生成表徵提示詞</button>
+      <button class="copy" onclick="cp()">複製提示詞</button>
+    </div>
+    <pre id="out"></pre>
+  </div>
+  <script>
+    function gen() {
+      const w = document.getElementById("w").value;
+      const m = document.getElementById("m").value;
+      const st = document.getElementById("st").value;
+      const desc = document.getElementById("desc").value;
+      document.getElementById("out").textContent =
+`【教學表徵目標】生詞：「${w}」｜型態：${m}｜風格：${st}
+【視覺構想說明】${desc}。畫面中不要放多餘文字干擾學習者猜測詞義。
+
+【可直接貼給 AI 生圖／生影工具的英文 Prompt】
+${m.includes("影片")
+  ? `A 5-second educational motion clip showing a learner in a ${st} style experiencing the concept of "${w}" (${desc}), clear body language and facial expression, clean background, no text overlays, high clarity.`
+  : `A clear educational illustration depicting the concept of "${w}" (${desc}), ${st} style, centered subject, clean uncluttered background, no text or labels, high resolution.`}`;
+    }
+    function cp() { navigator.clipboard.writeText(document.getElementById("out").textContent); alert("已複製！"); }
+    gen();
+  </script>
+</body>
+</html>
