@@ -1,173 +1,71 @@
-import pandas as pd
-import streamlit as st
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>華語數位備課工作站 | TCFL Prep Hub</title>
+  <style>
+    body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; margin: 0; background: #f5f7fb; color: #1e293b; }
+    header { background: #1e3a8a; color: #fff; padding: 36px 20px; text-align: center; }
+    header p { max-width: 720px; margin: 8px auto 0; color: #dbeafe; font-size: 0.95rem; }
+    .wrap { max-width: 1080px; margin: 28px auto; padding: 0 18px 48px; }
+    h2 { font-size: 1.15rem; margin: 24px 0 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+    .tag { font-size: 0.75rem; color: #475569; background: #f1f5f9; display: inline-block; padding: 2px 8px; border-radius: 999px; margin-bottom: 8px; }
+    .card h3 { font-size: 1rem; margin: 0 0 6px; }
+    .card p { font-size: 0.88rem; color: #64748b; margin: 0 0 14px; }
+    .btn { display: block; text-align: center; background: #1d4ed8; color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; border: none; cursor: pointer; }
+    .btn.green { background: #0f766e; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>華語數位備課工作站</h1>
+    <p>整合生成式 AI 提示詞、教材等級比對、資訊差工作單與 L2 華語聽說讀寫互動教學工具</p>
+  </header>
+  <div class="wrap">
+    <h2>基礎必備工具（5 項）</h2>
+    <div class="grid">
+      <div class="card">
+        <div><span class="tag">HTML / GitHub Pages</span><h3>1. 生詞簡報製作提示詞生成器</h3><p>輸入生詞、程度與主題，產出完整生詞教學簡報提示詞。</p></div>
+        <a class="btn" href="./vocab-slide-prompt.html">開啟工具</a>
+      </div>
+      <div class="card">
+        <div><span class="tag">HTML / GitHub Pages</span><h3>2. 語法點簡報製作提示詞生成器</h3><p>輸入句型、例句與偏誤，產出語法教學簡報提示詞。</p></div>
+        <a class="btn" href="./grammar-slide-prompt.html">開啟工具</a>
+      </div>
+      <div class="card">
+        <div><span class="tag">HTML / GitHub Pages</span><h3>3. 生詞示意表徵圖／影片生成器</h3><p>將生詞轉為視覺化表徵與 AI 生圖／生影片提示詞。</p></div>
+        <a class="btn" href="./vocab-visual-generator.html">開啟工具</a>
+      </div>
+      <div class="card">
+        <div><span class="tag">Python / Streamlit</span><h3>4. 教材比對資料庫／等級比對連結</h3><p>檢視詞彙與文本難度等級，並快速開啟等級比對參考。</p></div>
+        <a class="btn green st-link" data-tool="4" href="#tool-4">開啟工具</a>
+      </div>
+      <div class="card">
+        <div><span class="tag">Python / Streamlit</span><h3>5. Information Gap 工作單生成器</h3><p>自動產生雙人互補資訊差口說與互動工作單。</p></div>
+        <a class="btn green st-link" data-tool="5" href="#tool-5">開啟工具</a>
+      </div>
+    </div>
 
-st.set_page_config(
-    page_title="TCFL 數位備課工作站 (Streamlit)",
-    page_icon="🀄",
-    layout="wide",
-)
+    <h2>進階決勝工具（3 項）</h2>
+    <div class="grid">
+      <div class="card">
+        <div><span class="tag">Python / Streamlit</span><h3>6. 聲調與鼻韻母辨音備課助手</h3><p>針對聲調與 en / eng / ong 等鼻韻母設計聽辨與發音練習。</p></div>
+        <a class="btn green st-link" data-tool="6" href="#tool-6">開啟工具</a>
+      </div>
+      <div class="card">
+        <div><span class="tag">Python / Streamlit</span><h3>7. 漢字部件拆解與易混詞辨析器</h3><p>拆解漢字部件線索並比較易混詞，產出隨堂辨析與偏誤回饋。</p></div>
+        <a class="btn green st-link" data-tool="7" href="#tool-7">開啟工具</a>
+      </div>
+      <div class="card">
+        <div><span class="tag">Python / Streamlit</span><h3>8. 課堂情境角色扮演與互動計時器</h3><p>整合分組名單、情境互動任務與活動時間設定，方便課堂帶活動。</p></div>
+        <a class="btn green st-link" data-tool="8" href="#tool-8">開啟工具</a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const DEFAULT_URL = "https://tcfl-app-tools-3iwxxkd77kkilrj56hdlbx.streamlit.app";
 
-st.title("🀄 華語數位備課工作站 — Python 工具組")
-st.caption("整合生詞與語法簡報提示詞、視覺表徵、教材等級比對、資訊差工作單與 L2 華語互動教學工具")
-
-tools = [
-    "1. 生詞簡報製作提示詞生成器",
-    "2. 語法點簡報製作提示詞生成器",
-    "3. 生詞示意表徵圖 / 影片生成器",
-    "4. 教材比對資料庫 (或國教院等級比對連結)",
-    "5. Information Gap (資訊差) 工作單產生器",
-    "6. 華語聲調與鼻韻母聽辨口說練習器",
-    "7. 漢字部件拆解與偏誤診斷小幫手",
-    "8. 課堂情境角色扮演與互動計時器",
-]
-
-raw_tool = str(st.query_params.get("tool", "")).strip().lower()
-default_idx = 0
-
-if raw_tool.isdigit():
-    idx = int(raw_tool) - 1
-    if 0 <= idx < len(tools):
-        default_idx = idx
-elif raw_tool:
-    for i, name in enumerate(tools):
-        if raw_tool in name.lower():
-            default_idx = i
-            break
-
-tool = st.sidebar.selectbox("選擇教學工具", tools, index=default_idx)
-
-# 1. 生詞簡報製作提示詞生成器
-if tool == tools[0]:
-    st.header(tools[0])
-    vocab_list = st.text_area(
-        "輸入本課生詞（每行一個詞，或用逗號／頓號分隔）",
-        "習慣、環境、文化、體驗、聊天",
-        height=110,
-    )
-    level = st.selectbox("學習者程度", ["TOCFL 入門/基礎", "TOCFL 進階", "TOCFL 高階"])
-    slide_style = st.radio(
-        "簡報風格",
-        ["課堂精簡版（6–8頁）", "互動練習版（含例句與填空）"],
-        horizontal=True,
-    )
-
-    if st.button("生成生詞簡報提示詞"):
-        cleaned = [
-            w.strip()
-            for line in vocab_list.splitlines()
-            for w in line.replace("，", ",").replace("、", ",").split(",")
-            if w.strip()
-        ]
-        if cleaned:
-            prompt = f"""請為對外華語（TCFL）教師設計一份「{level}」生詞教學簡報提示詞。
-風格需求：{slide_style}
-目標生詞：{", ".join(cleaned)}
-
-請為每個生詞規劃：
-1. 詞性、注音／拼音與核心語義說明（符合 {level} 程度）
-2. 貼近日常生活的自然例句（附中文與英文/越文對照提示）
-3. 簡短課堂互動問答或替換練習設計，並標註適合搭配的視覺畫面建議。"""
-            st.success("已產生生詞簡報提示詞，可直接複製貼到 AI 工具使用：")
-            st.code(prompt, language="text")
-        else:
-            st.warning("請先輸入至少一個生詞。")
-
-# 2. 語法點簡報製作提示詞生成器
-elif tool == tools[1]:
-    st.header(tools[1])
-    grammar_point = st.text_input("輸入目標語法點／句型", "把＋受詞＋動詞＋補語")
-    target_level = st.selectbox("適用階段", ["初級", "中級", "高級"])
-    common_mistake = st.text_input("常見偏誤提醒（選填）", "動詞後缺少結果補語、趨向補語或處所詞")
-
-    if st.button("生成語法點簡報提示詞"):
-        if grammar_point.strip():
-            prompt = f"""請為對外華語教師生成一份「{grammar_point.strip()}」（{target_level}）語法教學簡報提示詞。
-常見偏誤提醒：{common_mistake.strip() or "無特別指定"}
-
-請依序規劃簡報大綱：
-1. 情境導入：用 1–2 個生活情境引出「{grammar_point.strip()}」的使用時機
-2. 句型結構與語用限制：清楚呈現主詞、詞彙與補語搭配規則
-3. 正誤對比（✓ / ✗）：針對「{common_mistake.strip() or "常見結構錯誤"}」提供對比與修正說明
-4. 階梯式練習：從句子重組、填空到情境造句的課堂活動設計。"""
-            st.success("已產生語法點簡報提示詞：")
-            st.code(prompt, language="text")
-        else:
-            st.warning("請先輸入語法點名稱。")
-
-# 3. 生詞示意表徵圖 / 影片生成器
-elif tool == tools[2]:
-    st.header(tools[2])
-    target_word = st.text_input("輸入要視覺化的生詞", "體驗")
-    visual_type = st.selectbox("表徵形式", ["靜態情境示意圖", "短影音分鏡腳本（15–30秒）", "雙語字卡視覺說明"])
-    mood = st.text_input("畫面色調與氛圍", "明亮溫暖、生活化、無多餘文字干擾")
-
-    if st.button("生成表徵圖 / 影片提示詞"):
-        if target_word.strip():
-            word = target_word.strip()
-            if "影片" in visual_type:
-                output = f"""【短影音分鏡提示詞｜生詞：{word}】
-- 畫面風格：{mood}
-- 0–5 秒（情境 Hook）：主角第一次接觸與「{word}」相關的活動，表情好奇。
-- 5–15 秒（動作展開）：實際動手參與並與他人互動，突顯「{word}」的核心動作與感受。
-- 15–25 秒（重點收束）：畫面定格在微笑分享的瞬間，搭配字幕提示詞「{word}」。"""
-            else:
-                output = f"""【{visual_type}提示詞｜生詞：{word}】
-- 主題詞彙：{word}
-- 畫面內容：描繪一位學習者正在親身「{word}」真實生活場景，動作清楚、主體明確，能讓學生看圖聯想詞義。
-- 視覺風格：{mood}，適合投放在華語課堂 PPT 作為看圖猜詞或例句引導素材。"""
-            st.info("視覺化提示詞已準備好：")
-            st.code(output, language="text")
-        else:
-            st.warning("請先輸入生詞。")
-
-# 4. 教材比對資料庫 (或國教院等級比對連結)
-elif tool == tools[3]:
-    st.header(tools[3])
-    st.markdown("可搭配國家教育研究院詞彙分級查詢與各版華語教材進行詞彙／程度對照：")
-    st.link_button("前往國家教育研究院／華語文能力分級參考入口", "https://www.naer.edu.tw/")
-
-    query_word = st.text_input("輸入欲比對的詞彙或關鍵字", "習慣")
-    sample_db = pd.DataFrame(
-        [
-            {"詞彙": "習慣", "參考級別": "基礎 / 進階", "教材A單元": "第 4 課", "教材B單元": "第 6 課", "備課註記": "可搭配「養成習慣／生活習慣」"},
-            {"詞彙": "環境", "參考級別": "基礎 / 進階", "教材A單元": "第 7 課", "教材B單元": "第 8 課", "備課註記": "注意「環境保護」等常見搭配"},
-            {"詞彙": "文化", "參考級別": "入門 / 基礎", "教材A單元": "第 2 課", "教材B單元": "第 3 課", "備課註記": "適合跨文化比較討論"},
-            {"詞彙": "體驗", "參考級別": "進階", "教材A單元": "第 9 課", "教材B單元": "第 10 課", "備課註記": "可作名詞或動詞使用"},
-        ]
-    )
-
-    if query_word.strip():
-        filtered = sample_db[sample_db["詞彙"].str.contains(query_word.strip(), case=False, na=False)]
-        if not filtered.empty:
-            st.dataframe(filtered, use_container_width=True)
-        else:
-            st.info(f"目前示範表中尚無「{query_word.strip()}」固定紀錄，以下顯示完整比對參考表：")
-            st.dataframe(sample_db, use_container_width=True)
-    else:
-        st.dataframe(sample_db, use_container_width=True)
-
-# 5. Information Gap (資訊差) 工作單產生器
-elif tool == tools[4]:
-    st.header(tools[4])
-    topic = st.text_input("活動主題", "週末行程與交通安排")
-    target_vocab_or_grammar = st.text_input("指定融入詞彙／句型", "因為……所以……、雖然……但是……、搭捷運／騎腳踏車")
-
-    if st.button("產生雙人資訊差工作單"):
-        sheet_a = f"""【學生 A 工作單｜主題：{topic}】
-你有「時間表」但缺少「地點與交通資訊」。請向學生 B 提問並完成表格：
-1. 星期六上午（09:30）：地點在哪裡？怎麼去？
-2. 星期六下午（14:00）：要做什麼活動？為什麼選這個行程？
-必用詞彙／句型：{target_vocab_or_grammar}"""
-
-        sheet_b = f"""【學生 B 工作單｜主題：{topic}】
-你有「地點與交通資訊」但缺少「時間與原因」。請回答學生 A 並完成表格：
-1. 地點：老街文化館｜交通：搭捷運轉公車
-2. 活動：手作體驗課｜原因：下雨天室內活動很方便
-必用詞彙／句型：{target_vocab_or_grammar}"""
-
-        col1, col2 = st.columns(2)
-        with col1:
-            st.subheader("學生 A 版本")
-            st.code(sheet_a, language="text")
-        with col2
-
+    window
