@@ -77,211 +77,32 @@
     </div>
   </div>
   <script>
-    const KEY = "tcfl_st_url";
-    function updateLinks(url) {
-      const base = (url || "").trim().replace(/\/+$/, "");
-      document.querySelectorAll(".st-link").forEach(a => {
-        const t = a.dataset.tool;
-        a.href = base ? `${base}/?tool=${t}` : `#${t}`;
-      });
-    }
-    function saveUrl() {
-      const v = document.getElementById("stUrl").value;
-      localStorage.setItem(KEY, v);
-      updateLinks(v);
-      alert("已更新連結！");
-    }
-    window.addEventListener("DOMContentLoaded", () => {
-      const saved = localStorage.getItem(KEY) || "";
-      document.getElementById("stUrl").value = saved;
-      updateLinks(saved);
+      const KEY = "tcfl_st_url";
+  const DEFAULT_URL = "https://tcfl-app-tools-3iwxxkd77kkilrj56hdlbx.streamlit.app";
+
+  function updateLinks(url) {
+    const base = (url || "").trim().replace(/\/+$/, "");
+    document.querySelectorAll(".st-link").forEach(a => {
+      const t = a.dataset.tool;
+      a.href = base ? `${base}/?tool=${t}` : `#${t}`;
     });
+  }
+
+  function saveUrl() {
+    const v = document.getElementById("stUrl").value;
+    localStorage.setItem(KEY, v);
+    updateLinks(v);
+    alert("已更新連結！");
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const saved = localStorage.getItem(KEY) || DEFAULT_URL;
+    const input = document.getElementById("stUrl");
+    if (input) input.value = saved;
+    updateLinks(saved);
+  });
   </script>
 </body>
 </html>
-2. vocab-slide-prompt.htm
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>生詞簡報製作提示詞生成器</title>
-  <style>
-    body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; margin: 0; background: #f5f7fb; color: #1e293b; padding: 20px; }
-    .box { max-width: 860px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; }
-    .top { display: flex; justify-content: space-between; margin-bottom: 14px; }
-    .top a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
-    input, select, textarea { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
-    textarea { min-height: 75px; }
-    .btns { margin-top: 14px; display: flex; gap: 10px; }
-    button { padding: 9px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; color: #fff; background: #1d4ed8; }
-    button.copy { background: #0f766e; }
-    pre { margin-top: 16px; background: #0f172a; color: #f8fafc; padding: 16px; border-radius: 10px; white-space: pre-wrap; font-size: 0.88rem; }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <div class="top"><a href="./index.html">← 回首頁</a><span>工具 1</span></div>
-    <h1>生詞簡報製作提示詞生成器</h1>
-    <div class="grid">
-      <div><label>學習程度</label><select id="lv"><option>基礎級（A1-A2）</option><option>進階級（B1）</option><option>高階級（B2+）</option></select></div>
-      <div><label>課堂主題</label><input id="tp" value="日常購物與殺價" /></div>
-      <div><label>文字標註</label><select id="sc"><option>繁體 + 拼音</option><option>繁體 + 注音 + 拼音</option><option>簡體 + 拼音</option></select></div>
-      <div class="full"><label>目標生詞</label><textarea id="wd">便宜、太貴、打折、算了、老闆、找錢</textarea></div>
-      <div class="full"><label>補充需求</label><input id="nt" value="附上常見搭配與課堂情境對話練習" /></div>
-    </div>
-    <div class="btns">
-      <button onclick="gen()">生成提示詞</button>
-      <button class="copy" onclick="cp()">複製提示詞</button>
-    </div>
-    <pre id="out"></pre>
-  </div>
-  <script>
-    function gen() {
-      const lv = document.getElementById("lv").value;
-      const tp = document.getElementById("tp").value;
-      const sc = document.getElementById("sc").value;
-      const wd = document.getElementById("wd").value;
-      const nt = document.getElementById("nt").value;
-      document.getElementById("out").textContent =
-`你是對外華語教學與簡報設計專家。請為「${tp}」主題（程度：${lv}，標註：${sc}）規劃一份生詞教學簡報大綱。
-目標生詞：${wd}
-補充要求：${nt}
 
-請依序規劃：
-1. 封面與學習目標（1頁）
-2. 情境導入提問（1頁）
-3. 逐詞教學頁（標註詞性、簡明釋義、搭配詞、自然例句與視覺示意建議）
-4. 生詞總整理與易混詞提醒（1頁）
-5. 課堂互動練習（填空、配對或角色扮演，1～2頁）`;
-    }
-    function cp() { navigator.clipboard.writeText(document.getElementById("out").textContent); alert("已複製！"); }
-    gen();
-  </script>
-</body>
-</html>
-3. grammar-slide-prompt.html
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>語法點簡報製作提示詞生成器</title>
-  <style>
-    body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; margin: 0; background: #f5f7fb; color: #1e293b; padding: 20px; }
-    .box { max-width: 860px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; }
-    .top { display: flex; justify-content: space-between; margin-bottom: 14px; }
-    .top a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
-    input, select, textarea { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
-    textarea { min-height: 75px; }
-    .btns { margin-top: 14px; display: flex; gap: 10px; }
-    button { padding: 9px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; color: #fff; background: #1d4ed8; }
-    button.copy { background: #0f766e; }
-    pre { margin-top: 16px; background: #0f172a; color: #f8fafc; padding: 16px; border-radius: 10px; white-space: pre-wrap; font-size: 0.88rem; }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <div class="top"><a href="./index.html">← 回首頁</a><span>工具 2</span></div>
-    <h1>語法點簡報製作提示詞生成器</h1>
-    <div class="grid">
-      <div><label>語法點／句型</label><input id="gp" value="「一……就……」表示先後或條件關係" /></div>
-      <div><label>學習程度</label><select id="lv"><option>基礎級（A2）</option><option>進階級（B1）</option><option>高階級（B2+）</option></select></div>
-      <div class="full"><label>核心例句</label><textarea id="ex">我每天早上起床就喝一杯咖啡。／他一回家就開始寫作業。</textarea></div>
-      <div class="full"><label>常見偏誤與教學重點</label><textarea id="er">常漏掉第二個子句主語一致或誤用位置；需強調前後動作緊密銜接與改錯練習。</textarea></div>
-    </div>
-    <div class="btns">
-      <button onclick="gen()">生成提示詞</button>
-      <button class="copy" onclick="cp()">複製提示詞</button>
-    </div>
-    <pre id="out"></pre>
-  </div>
-  <script>
-    function gen() {
-      const gp = document.getElementById("gp").value;
-      const lv = document.getElementById("lv").value;
-      const ex = document.getElementById("ex").value;
-      const er = document.getElementById("er").value;
-      document.getElementById("out").textContent =
-`你是對外華語語法教學專家。請針對語法點「${gp}」（程度：${lv}）設計一份清晰的語法教學簡報大綱。
-
-參考例句：${ex}
-偏誤與教學重點：${er}
-
-請包含以下投影片架構：
-1. 情境引導：用生活情境帶出句型意義（1頁）
-2. 結構公式與語用規則：用簡單視覺化方塊呈現句法結構與限制（1～2頁）
-3. 分層例句示範：由淺入深提供 3～4 組例句（1～2頁）
-4. 常見偏誤診斷（❌／⭕）：列出易犯錯誤並說明原因（1頁）
-5. 課堂練習活動：包含句型重組、改錯與生活造句任務（1～2頁）`;
-    }
-    function cp() { navigator.clipboard.writeText(document.getElementById("out").textContent); alert("已複製！"); }
-    gen();
-  </script>
-</body>
-</html>
-4. vocab-visual-generator.html
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>生詞示意表徵圖／影片生成器</title>
-  <style>
-    body { font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif; margin: 0; background: #f5f7fb; color: #1e293b; padding: 20px; }
-    .box { max-width: 860px; margin: 0 auto; background: #fff; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0; }
-    .top { display: flex; justify-content: space-between; margin-bottom: 14px; }
-    .top a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-weight: 600; margin-bottom: 5px; font-size: 0.9rem; }
-    input, select { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 8px; box-sizing: border-box; font-family: inherit; }
-    .btns { margin-top: 14px; display: flex; gap: 10px; }
-    button { padding: 9px 16px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; color: #fff; background: #1d4ed8; }
-    button.copy { background: #0f766e; }
-    pre { margin-top: 16px; background: #0f172a; color: #f8fafc; padding: 16px; border-radius: 10px; white-space: pre-wrap; font-size: 0.88rem; }
-  </style>
-</head>
-<body>
-  <div class="box">
-    <div class="top"><a href="./index.html">← 回首頁</a><span>工具 3</span></div>
-    <h1>生詞示意表徵圖／影片生成器</h1>
-    <div class="grid">
-      <div><label>目標生詞</label><input id="w" value="猶豫" /></div>
-      <div><label>表徵類型</label><select id="m"><option value="示意圖（Illustration）">示意圖（Illustration）</option><option value="短影音腳本（Short Video）">短影音腳本（Short Video）</option></select></div>
-      <div><label>視覺風格</label><select id="st"><option value="扁平插畫、明亮乾淨">扁平插畫、明亮乾淨</option><option value="日系／台系清新插畫">日系／台系清新插畫</option><option value="3D 可愛角色">3D 可愛角色</option></select></div>
-      <div class="full"><label>詞義／動作描述</label><input id="desc" value="站在兩條路岔口或拿著菜單思考很久、舉棋不定的樣子" /></div>
-    </div>
-    <div class="btns">
-      <button onclick="gen()">生成表徵提示詞</button>
-      <button class="copy" onclick="cp()">複製提示詞</button>
-    </div>
-    <pre id="out"></pre>
-  </div>
-  <script>
-    function gen() {
-      const w = document.getElementById("w").value;
-      const m = document.getElementById("m").value;
-      const st = document.getElementById("st").value;
-      const desc = document.getElementById("desc").value;
-      document.getElementById("out").textContent =
-`【教學表徵目標】生詞：「${w}」｜型態：${m}｜風格：${st}
-【視覺構想說明】${desc}。畫面中不要放多餘文字干擾學習者猜測詞義。
-
-【可直接貼給 AI 生圖／生影工具的英文 Prompt】
-${m.includes("影片")
-  ? `A 5-second educational motion clip showing a learner in a ${st} style experiencing the concept of "${w}" (${desc}), clear body language and facial expression, clean background, no text overlays, high clarity.`
-  : `A clear educational illustration depicting the concept of "${w}" (${desc}), ${st} style, centered subject, clean uncluttered background, no text or labels, high resolution.`}`;
-    }
-    function cp() { navigator.clipboard.writeText(document.getElementById("out").textContent); alert("已複製！"); }
-    gen();
-  </script>
-</body>
-</html>
 
